@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ayda's Mexican Cuisine | Rensselaer, IN</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#c9a84c;--dark:#1a1a1a;--cream:#faf8f4;--text:#2d2d2d}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--cream)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+nav.scrolled{background:rgba(20,12,5,.92);backdrop-filter:blur(12px);padding:12px 5%}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;letter-spacing:.04em}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{width:24px;height:2px;background:#fff;transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(20,12,5,.97);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:#fff;text-decoration:none;font-size:1.4rem;font-family:'Playfair Display',serif}
+.close-menu{position:absolute;top:24px;right:5%;font-size:2rem;color:#fff;cursor:pointer}
+.hero{position:relative;height:100vh;overflow:hidden}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s;animation:kenburns 10s ease-in-out infinite alternate}
+.hero-slide.active{opacity:1}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.35) 0%,rgba(0,0,0,.6) 100%)}
+.hero-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 5%}
+.hero-tag{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;opacity:0;animation:fadeUp .9s .3s forwards}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,7vw,5rem);color:#fff;line-height:1.1;margin-bottom:20px;opacity:0;animation:fadeUp .9s .5s forwards}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:clamp(.95rem,2vw,1.15rem);color:rgba(255,255,255,.82);max-width:520px;line-height:1.7;margin-bottom:36px;opacity:0;animation:fadeUp .9s .7s forwards}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp .9s .9s forwards}
+.btn-primary{background:var(--gold);color:#fff;padding:14px 34px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:all .3s}
+.btn-primary:hover{background:#b8913e;transform:translateY(-2px)}
+.btn-outline{border:2px solid rgba(255,255,255,.7);color:#fff;padding:13px 32px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:all .3s}
+.btn-outline:hover{background:rgba(255,255,255,.1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.stats{background:var(--dark);padding:40px 5%;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:20px}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--gold);font-weight:700}
+.stat-lbl{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:4px}
+.about{padding:90px 5%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1200px;margin:0 auto}
+.about-img{position:relative}
+.about-img img{width:100%;height:480px;object-fit:cover;border-radius:4px}
+.about-img::before{content:'';position:absolute;top:-16px;left:-16px;right:16px;bottom:16px;border:2px solid var(--gold);border-radius:4px;z-index:-1}
+.about-tag{font-size:.73rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.about h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.2;margin-bottom:20px}
+.about p{color:#555;line-height:1.8;margin-bottom:16px;font-size:.97rem}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.feature{background:#fff;border:1px solid #ebebeb;border-radius:4px;padding:14px 16px;transition:transform .3s,box-shadow .3s}
+.feature:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.feature-icon{font-size:1.3rem;margin-bottom:6px}
+.feature-title{font-size:.82rem;font-weight:700}
+.feature-desc{font-size:.77rem;color:#777;margin-top:3px}
+.gallery-section{padding:80px 5%;background:#f5f3ef}
+.section-header{text-align:center;margin-bottom:48px}
+.section-tag{font-size:.73rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px}
+.section-header h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:1100px;margin:0 auto}
+.gallery-item{overflow:hidden;border-radius:4px}
+.gallery-item:first-child{grid-column:1/3}
+.gallery-item img{width:100%;height:260px;object-fit:cover;transition:transform .5s;display:block}
+.gallery-item:hover img{transform:scale(1.05)}
+.menu-section{padding:90px 5%;max-width:1200px;margin:0 auto}
+.menu-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;justify-content:center}
+.tab-btn{padding:9px 22px;border:2px solid #e0ddd8;background:transparent;border-radius:40px;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .3s;font-family:'Inter',sans-serif}
+.tab-btn.active,.tab-btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.menu-panel{display:none}
+.menu-panel.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.menu-card{background:#fff;border:1px solid #ebebeb;border-radius:6px;padding:18px 20px;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.menu-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+.menu-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.07)}
+.menu-card:hover::after{transform:scaleX(1)}
+.menu-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.menu-item-name{font-weight:700;font-size:.92rem;flex:1;padding-right:12px;line-height:1.35}
+.menu-price{color:var(--gold);font-weight:700;font-size:.92rem;white-space:nowrap}
+.menu-item-desc{font-size:.8rem;color:#777;line-height:1.6}
+.testimonial{background:var(--dark);padding:90px 5%;text-align:center}
+.testimonial blockquote{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,3vw,2rem);color:#fff;line-height:1.6;max-width:780px;margin:0 auto 28px;font-style:italic}
+.testimonial blockquote::before{content:'\201C';font-size:4rem;color:var(--gold);line-height:0;vertical-align:-.6em;margin-right:6px}
+.t-author{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.t-stars{color:var(--gold);font-size:1.1rem;margin-bottom:20px}
+.contact{padding:90px 5%;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:28px}
+.contact-cards{display:flex;flex-direction:column;gap:16px}
+.contact-card{display:flex;align-items:flex-start;gap:16px;background:#fff;border:1px solid #ebebeb;border-radius:6px;padding:18px 20px;transition:transform .3s}
+.contact-card:hover{transform:translateX(6px)}
+.contact-icon{font-size:1.4rem;margin-top:2px}
+.contact-label{font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;color:#999;margin-bottom:4px}
+.contact-value{font-weight:600;font-size:.92rem}
+.contact-value a{color:var(--text);text-decoration:none}
+.contact-value a:hover{color:var(--gold)}
+.map-wrap{border-radius:6px;overflow:hidden;height:360px}
+.map-wrap iframe{width:100%;height:100%;border:0}
+footer{background:#111;padding:28px 5%;text-align:center;color:rgba(255,255,255,.4);font-size:.78rem}
+footer span{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:768px){
+  .nav-links{display:none}.hamburger{display:flex}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr;gap:36px}
+  .about-img::before{display:none}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-item:first-child{grid-column:1/3}
+  .contact{grid-template-columns:1fr;gap:36px}
+  .features{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="nav-logo">Ayda's</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.querySelector('.mobile-menu').classList.add('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <span class="close-menu" onclick="document.querySelector('.mobile-menu').classList.remove('open')">&times;</span>
+  <a href="#about" onclick="document.querySelector('.mobile-menu').classList.remove('open')">About</a>
+  <a href="#menu" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Menu</a>
+  <a href="#gallery" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Gallery</a>
+  <a href="#contact" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Contact</a>
+</div>
+<section class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('photo_1.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('photo_3.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('photo_5.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('photo_7.jpg')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Authentic Mexican Cuisine · Rensselaer, IN</p>
+    <h1 class="hero-title">Handmade. <em>Homegrown.</em><br>Unforgettable.</h1>
+    <p class="hero-sub">Family-owned since 2009. Real ingredients, bold flavors, and a welcome that feels like home every single visit.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">View Our Menu</a>
+      <a href="#contact" class="btn-outline">Find Us</a>
+    </div>
+  </div>
+</section>
+<div class="stats">
+  <div><div class="stat-num">15+</div><div class="stat-lbl">Years Serving Rensselaer</div></div>
+  <div><div class="stat-num">4.2★</div><div class="stat-lbl">Google Rating</div></div>
+  <div><div class="stat-num">125+</div><div class="stat-lbl">Seats</div></div>
+  <div><div class="stat-num">100%</div><div class="stat-lbl">Made From Scratch</div></div>
+</div>
+<section class="about" id="about">
+  <div class="about-img reveal"><img src="photo_2.jpg" alt="Ayda's Mexican Cuisine"/></div>
+  <div class="reveal">
+    <p class="about-tag">Our Story</p>
+    <h2>A Family's Dream, Your Favorite Table</h2>
+    <p>Ayda's first opened in 2009 in a small location on College Ave. After six successful years, the family converted a former furniture store into a vibrant 125-seat restaurant that Rensselaer now calls home.</p>
+    <p>Every dish is made from scratch daily — hand-cut meats, house-made salsas, slow-cooked carnitas. You taste the difference with every bite.</p>
+    <div class="features">
+      <div class="feature"><div class="feature-icon">🌮</div><div class="feature-title">Made From Scratch</div><div class="feature-desc">Fresh ingredients cut daily in-house</div></div>
+      <div class="feature"><div class="feature-icon">👨‍👩‍👧</div><div class="feature-title">Family Owned</div><div class="feature-desc">Same family, same values since 2009</div></div>
+      <div class="feature"><div class="feature-icon">🍹</div><div class="feature-title">Full Bar</div><div class="feature-desc">Margaritas, Mexican beers & cocktails</div></div>
+      <div class="feature"><div class="feature-icon">🚗</div><div class="feature-title">Dine In & Carry Out</div><div class="feature-desc">Dine in, takeout & delivery available</div></div>
+    </div>
+  </div>
+</section>
+<section class="gallery-section" id="gallery">
+  <div class="section-header reveal">
+    <span class="section-tag">Fresh Every Day</span>
+    <h2>A Taste of What's Waiting</h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item"><img src="photo_4.jpg" alt="Ayda's food"/></div>
+    <div class="gallery-item"><img src="photo_6.jpg" alt="Ayda's food"/></div>
+    <div class="gallery-item"><img src="photo_8.jpg" alt="Ayda's food"/></div>
+    <div class="gallery-item"><img src="photo_9.jpg" alt="Ayda's food"/></div>
+    <div class="gallery-item"><img src="photo_5.jpg" alt="Ayda's interior"/></div>
+  </div>
+</section>
+<section class="menu-section" id="menu">
+  <div class="section-header reveal">
+    <span class="section-tag">Our Menu</span>
+    <h2>Something for Everyone</h2>
+  </div>
+  <div class="menu-tabs reveal">
+    <button class="tab-btn active" onclick="switchTab('starters')">Starters</button>
+    <button class="tab-btn" onclick="switchTab('favorites')">House Favorites</button>
+    <button class="tab-btn" onclick="switchTab('fajitas')">Fajitas</button>
+    <button class="tab-btn" onclick="switchTab('seafood')">Seafood</button>
+    <button class="tab-btn" onclick="switchTab('burgers')">Burgers & Tortas</button>
+  </div>
+  <div class="menu-panel active" id="tab-starters">
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Small Chips & Salsa</span><span class="menu-price">$6.00</span></div><p class="menu-item-desc">2 baskets of chips with 8oz house salsa</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Large Chips & Salsa</span><span class="menu-price">$10.00</span></div><p class="menu-item-desc">4 baskets of chips with 16oz salsa</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Large Chips & Guac</span><span class="menu-price">$12.00</span></div><p class="menu-item-desc">4 baskets of chips with 16oz fresh guacamole</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">House Salad</span><span class="menu-price">$9.50</span></div><p class="menu-item-desc">Grilled chicken, lettuce, spinach, croutons, queso fresco, avocado & tomato</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Caldo de Pollo</span><span class="menu-price">$8.99</span></div><p class="menu-item-desc">Chicken soup with carrots, potatoes & celery — served with tortillas</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Pozole</span><span class="menu-price">$12.99</span></div><p class="menu-item-desc">Spicy pork & chicken with hominy, cabbage, radishes & lime — served with chips</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Caldo de Camarones</span><span class="menu-price">$9.99</span></div><p class="menu-item-desc">Shrimp soup with carrots, celery & potatoes</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Spinach Salad</span><span class="menu-price">$9.25</span></div><p class="menu-item-desc">Spinach, black beans, bacon bits, croutons, sunflower seeds & queso fresco</p></div>
+  </div>
+  <div class="menu-panel" id="tab-favorites">
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Arroz con Pollo</span><span class="menu-price">$8.50</span></div><p class="menu-item-desc">Grilled chicken on a bed of rice topped with white queso sauce</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Enchiladas</span><span class="menu-price">$8.50</span></div><p class="menu-item-desc">Two enchiladas with choice of meat, topped with cheese & signature red sauce</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Tamales</span><span class="menu-price">$8.50</span></div><p class="menu-item-desc">Two handmade masa tamales — pork, chicken, or beef — with rice & beans</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">El Supremo Grande</span><span class="menu-price">$10.99</span></div><p class="menu-item-desc">Four enchiladas with cheese, red sauce, lettuce, pico de gallo & sour cream</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Monster Burrito</span><span class="menu-price">$12.50</span></div><p class="menu-item-desc">Loaded with beans, rice, choice of meat, cheese, lettuce, guac, pico & sour cream</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Monster Chimichanga</span><span class="menu-price">$12.99</span></div><p class="menu-item-desc">Deep-fried Monster Burrito topped with queso, lettuce, sour cream & pico</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Jared's Special</span><span class="menu-price">$10.99</span></div><p class="menu-item-desc">Grilled chicken, pork, steak & ground beef with bell peppers, onions & white queso</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Molcajete Azteca</span><span class="menu-price">$14.99</span></div><p class="menu-item-desc">Skirt steak, chicken, shrimp, carnitas & chorizo served in a volcanic rock molcajete</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Gordita Meal</span><span class="menu-price">$9.50</span></div><p class="menu-item-desc">Two handmade corn tortillas with choice of meat, beans, lettuce & queso fresco</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Flan</span><span class="menu-price">$4.99</span></div><p class="menu-item-desc">Classic Mexican dessert flan</p></div>
+  </div>
+  <div class="menu-panel" id="tab-fajitas">
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Chicken Fajitas</span><span class="menu-price">$12.50</span></div><p class="menu-item-desc">Grilled chicken with red & green bell peppers and onions</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Steak Fajitas</span><span class="menu-price">$13.50</span></div><p class="menu-item-desc">Grilled steak with red & green bell peppers and onions</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Shrimp Fajitas</span><span class="menu-price">$15.50</span></div><p class="menu-item-desc">Grilled shrimp with red & green bell peppers and onions</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Vegetarian Fajitas</span><span class="menu-price">$13.99</span></div><p class="menu-item-desc">Mushrooms, spinach, broccoli, red & green bell peppers and onions</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Steak & Chicken Fajitas</span><span class="menu-price">$14.99</span></div><p class="menu-item-desc">Grilled steak and chicken with bell peppers and onions</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Three Meat Fajitas</span><span class="menu-price">$16.00</span></div><p class="menu-item-desc">Grilled chicken, steak & shrimp with bell peppers and onions</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Steak & Shrimp Fajitas</span><span class="menu-price">$14.99</span></div><p class="menu-item-desc">Steak & shrimp with mushrooms, spinach, zucchini & bell peppers</p></div>
+  </div>
+  <div class="menu-panel" id="tab-seafood">
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Camarones a la Diabla</span><span class="menu-price">$13.99</span></div><p class="menu-item-desc">Grilled shrimp with house-made pineapple hot sauce — rice, beans & tortillas</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Camarones al Mojo de Ajo</span><span class="menu-price">$13.99</span></div><p class="menu-item-desc">Grilled shrimp in house-made garlic sauce — rice, beans & tortillas</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Shrimp Cocktail</span><span class="menu-price">$13.99</span></div><p class="menu-item-desc">Shrimp with tomato, onions, avocado, cilantro & special cocktail sauce</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Breaded Shrimp</span><span class="menu-price">$12.99</span></div><p class="menu-item-desc">Eight breaded shrimps with fries, lettuce, pico de gallo & cocktail sauce</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Tilapia a su Gusto</span><span class="menu-price">$14.99</span></div><p class="menu-item-desc">Two grilled or fried tilapia fillets with rice, garlic bread & sour cream</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Grilled Salmon</span><span class="menu-price">$15.99</span></div><p class="menu-item-desc">Grilled salmon with avocado salsa, rice, pico de gallo & garlic bread</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Tostadas de Ceviche</span><span class="menu-price">$13.99</span></div><p class="menu-item-desc">Shrimp marinated in lime juice with cilantro, onions, tomato, carrots & avocado</p></div>
+  </div>
+  <div class="menu-panel" id="tab-burgers">
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Torta</span><span class="menu-price">$10.99</span></div><p class="menu-item-desc">Mexican sandwich on bolillo with beans, mayo, lettuce, avocado & jalapeños</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Mexican Cheeseburger</span><span class="menu-price">$8.99</span></div><p class="menu-item-desc">Seasoned beef patty with cheese, lettuce, tomato, onions & avocado — with fries</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Chicken Sandwich</span><span class="menu-price">$8.99</span></div><p class="menu-item-desc">Grilled chicken with lettuce, tomato, onions, pickles & chipotle mayo — with fries</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Tilapia Slaw Fish Sandwich</span><span class="menu-price">$10.99</span></div><p class="menu-item-desc">Creamy slaw and pickles in a bun — served with French fries</p></div>
+    <div class="menu-card"><div class="menu-card-top"><span class="menu-item-name">Mexi Cheesesteak</span><span class="menu-price">$9.99</span></div><p class="menu-item-desc">Mexican-style Philly with jalapeños and salsa con queso — served with fries</p></div>
+  </div>
+</section>
+<section class="testimonial">
+  <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+  <blockquote>The food is absolutely amazing. Everything is made fresh, the service is always warm, and it feels like eating at a friend's house. Best Mexican food in the county — hands down.</blockquote>
+  <p class="t-author">&#8212; Google Review &middot; Rensselaer, IN</p>
+</section>
+<section class="contact" id="contact">
+  <div class="reveal">
+    <h2>Come Find Us</h2>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-icon">&#128205;</div>
+        <div><div class="contact-label">Address</div><div class="contact-value"><a href="https://maps.google.com/?q=208+S+Van+Rensselaer+St,+Rensselaer,+IN+47978" target="_blank">208 S Van Rensselaer St, Rensselaer IN 47978</a></div></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">&#128222;</div>
+        <div><div class="contact-label">Phone</div><div class="contact-value"><a href="tel:+12198665370">(219) 866-5370</a></div></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">&#128336;</div>
+        <div><div class="contact-label">Hours</div><div class="contact-value">Mon&#8211;Thu: 11am &#8211; 8pm<br/>Fri&#8211;Sat: 11am &#8211; 8:30pm<br/>Sun: 11am &#8211; 8pm</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="map-wrap reveal">
+    <iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY&q=Ayda%27s+Mexican+Cuisine+Rensselaer+Indiana" allowfullscreen loading="lazy"></iframe>
+  </div>
+</section>
+<footer>
+  <p>&copy; 2026 <span>Ayda's Mexican Cuisine</span> &middot; Rensselaer, IN &middot; <a href="tel:+12198665370" style="color:var(--gold)">(219) 866-5370</a></p>
+</footer>
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60)})
+let cur=0;const slides=document.querySelectorAll('.hero-slide');setInterval(()=>{slides[cur].classList.remove('active');cur=(cur+1)%slides.length;slides[cur].classList.add('active')},5000)
+function switchTab(id){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick').includes(id)));document.querySelectorAll('.menu-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+id))}
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.12});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el))
+</script>
+</body>
+</html>
